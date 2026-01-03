@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنَّ وأخواتها - درس تفاعلي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159895;
+            --accent: #57c5b6;
+            --gold: #d4af37;
+            --cream: #fdf8f3;
+            --dark: #1a1a2e;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --gradient-main: linear-gradient(135deg, #1a5f7a 0%, #159895 50%, #57c5b6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-main);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--cream);
+            color: var(--primary);
+            border: 2px solid transparent;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--gradient-main);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        /* الحروف الناسخة */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .letter-card {
+            background: var(--gradient-main);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .letter-card:hover::before {
+            opacity: 1;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(26, 95, 122, 0.3);
+        }
+
+        .letter-card.active {
+            border: 3px solid var(--gold);
+        }
+
+        .letter-name {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .letter-meaning {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        /* معلومات الحرف */
+        .letter-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            display: none;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .letter-info.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .letter-info h4 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .example-box {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            border-right: 4px solid var(--accent);
+        }
+
+        .example-sentence {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .example-analysis {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* القاعدة */
+        .rule-box {
+            background: linear-gradient(135deg, var(--gold) 0%, #c9a227 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .rule-box::before {
+            content: '📜';
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 2rem;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .rule-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* جدول الإعراب */
+        .grammar-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .grammar-table th {
+            background: var(--gradient-main);
+            color: white;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .grammar-table td {
+            padding: 1rem;
+            text-align: center;
+            background: white;
+            border-bottom: 1px solid #eee;
+            font-size: 1rem;
+        }
+
+        .grammar-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .grammar-table tr:hover td {
+            background: #f8f9fa;
+        }
+
+        /* التمارين */
+        .exercise {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 2px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .exercise:hover {
+            border-color: var(--accent);
+        }
+
+        .exercise-question {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .options {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(26, 95, 122, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .option.wrong {
+            border-color: var(--error);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .option-marker {
+            width: 25px;
+            height: 25px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .option.selected .option-marker {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .check-btn {
+            background: var(--gradient-main);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(26, 95, 122, 0.3);
+        }
+
+        .feedback {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .feedback.correct {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid var(--success);
+            color: #27ae60;
+        }
+
+        .feedback.wrong {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--error);
+            color: #c0392b;
+        }
+
+        /* التحويل */
+        .transform-exercise {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+        }
+
+        .transform-exercise input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            transition: all 0.3s;
+        }
+
+        .transform-exercise input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* نتيجة الاختبار */
+        .score-display {
+            text-align: center;
+            padding: 2rem;
+            background: var(--gradient-main);
+            border-radius: 20px;
+            color: white;
+            margin: 2rem 0;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .score-text {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-main);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Drag and Drop */
+        .drag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .draggable {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 25px;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.3s;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(26, 95, 122, 0.1);
+        }
+
+        .drop-zone.filled {
+            border-style: solid;
+            border-color: var(--accent);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--primary);
+            border-bottom: 1px dotted var(--primary);
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .letters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* الإعراب المفصل */
+        .parsing-box {
+            background: linear-gradient(135deg, #fff 0%, #f0f7ff 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 2px solid var(--accent);
+        }
+
+        .parsing-sentence {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .word-analysis {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .word-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .word-label {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .word-parsing {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Summary Section */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .summary-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent);
+        }
+
+        .summary-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, transparent 0%, transparent 50%, rgba(87, 197, 182, 0.3) 50%);
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>إنَّ وأخواتُها</h1>
+        <p>الحروف الناسخة - الصف الخامس</p>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('intro')">📖 المقدمة</button>
+            <button class="nav-btn" onclick="showSection('letters')">✨ الحروف الستة</button>
+            <button class="nav-btn" onclick="showSection('rule')">📜 القاعدة</button>
+            <button class="nav-btn" onclick="showSection('parsing')">📝 الإعراب</button>
+            <button class="nav-btn" onclick="showSection('exercises')">🎯 التمارين</button>
+            <button class="nav-btn" onclick="showSection('quiz')">🏆 الاختبار</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- المقدمة -->
+        <section id="intro" class="section active">
+            <div class="card">
+                <h2 class="card-title">تذكَّر معي</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h4>🔤 الاسم</h4>
+                        <p>ما دلَّ على معنًى ولم يقترن بزمنٍ، مثل: <strong>سالم، كتاب</strong></p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>⚡ الفعل</h4>
+                        <p>ما دلَّ على معنًى واقترن بزمنٍ، مثل: <strong>سلَّم، يكتُب</strong></p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>🔗 الحرف</h4>
+                        <p>لا يدلُّ على شيءٍ محددٍ ولا يرتبط بزمنٍ، مثل: <strong>عن، في</strong></p>
+                    </div>
+                    <div class="summary-item">
+                        <h4>📋 الجملة الاسمية</h4>
+                        <p>تتكوَّن من <span class="highlight">مبتدأ وخبر</span>، وكلاهما <strong>مرفوع</strong></p>
+                    </div>
+                </div>
+
+                <div class="example-box" style="margin-top: 1.5rem;">
+                    <p class="example-sentence">🌟 مثال: <strong>الإفطارُ أهمُّ وجبةٍ في اليوم</strong></p>
+                    <p class="example-analysis">
+                        <span style="color: var(--primary);">الإفطارُ:</span> مبتدأ مرفوع |
+                        <span style="color: var(--secondary);">أهمُّ:</span> خبر مرفوع
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">اقرأ وألاحظ</h2>
+                <div class="example-box">
+                    <p class="example-sentence" style="line-height: 2;">
+                        «ألَنْ تتناولَ إفطارَكَ؟ <span style="color: var(--primary); font-weight: bold;">إنَّ الإفطارَ أهمُّ</span> وجبةٍ في اليومِ»
+                    </p>
+                    <p style="margin-top: 1rem; color: #666;">
+                        هَزَّ رأسَهُ بالنَّفي... في أثناءِ تحيَّةِ العَلَمِ، أحسَّ <span style="color: var(--primary); font-weight: bold;">كأنَّ الأرضَ أرجوحةٌ</span>... قال في نفسِهِ: <span style="color: var(--primary); font-weight: bold;">لعلَّ الحرارةَ شديدةٌ</span> اليوم...
+                    </p>
+                    <p style="margin-top: 1rem; color: #666;">
+                        قال المرشدُ الصِّحِّي: «لقد خارَتْ طاقةُ جسمِكَ بسببِ عدمِ تناوُلِكَ الطَّعامَ صباحًا... <span style="color: var(--primary); font-weight: bold;">ولكنَّ صِحَّتَكَ جيِّدةٌ</span>»
+                    </p>
+                    <p style="margin-top: 1rem; color: #666;">
+                        نظرَ إليهِ بشرودٍ وقلبُهُ يقول: <span style="color: var(--primary); font-weight: bold;">ليتَ الجميعَ حريصٌ</span> على طاعةِ والدَيْهِ.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الحروف الستة -->
+        <section id="letters" class="section">
+            <div class="card">
+                <h2 class="card-title">الحروف الناسخة الستة</h2>
+                <p style="margin-bottom: 1rem; color: #666;">اضغط على أي حرف لمعرفة معناه وأمثلة عليه:</p>
+
+                <div class="letters-grid">
+                    <div class="letter-card" onclick="showLetterInfo('inna')">
+                        <div class="letter-name">إنَّ</div>
+                        <div class="letter-meaning">التوكيد</div>
+                    </div>
+                    <div class="letter-card" onclick="showLetterInfo('anna')">
+                        <div class="letter-name">أنَّ</div>
+                        <div class="letter-meaning">التوكيد</div>
+                    </div>
+                    <div class="letter-card" onclick="showLetterInfo('kaanna')">
+                        <div class="letter-name">كأنَّ</div>
+                        <div class="letter-meaning">التشبيه</div>
+                    </div>
+                    <div class="letter-card" onclick="showLetterInfo('layta')">
+                        <div class="letter-name">ليتَ</div>
+                        <div class="letter-meaning">التمنِّي</div>
+                    </div>
+                    <div class="letter-card" onclick="showLetterInfo('laalla')">
+                        <div class="letter-name">لعلَّ</div>
+                        <div class="letter-meaning">الترجِّي</div>
+                    </div>
+                    <div class="letter-card" onclick="showLetterInfo('lakinna')">
+                        <div class="letter-name">لكنَّ</div>
+                        <div class="letter-meaning">الاستدراك</div>
+                    </div>
+                </div>
+
+                <!-- معلومات كل حرف -->
+                <div id="info-inna" class="letter-info">
+                    <h4>📌 إنَّ - للتوكيد</h4>
+                    <p style="margin-bottom: 1rem;">تُستخدم لتأكيد الخبر وتقويته</p>
+                    <div class="example-box">
+                        <p class="example-sentence">إنَّ الرِّياضةَ مُفيدةٌ</p>
+                        <p class="example-analysis">المعنى: تأكيد فائدة الرياضة</p>
+                    </div>
+                    <div class="example-box">
+                        <p class="example-sentence">إنَّ الإفطارَ أهمُّ وجبةٍ</p>
+                        <p class="example-analysis">المعنى: تأكيد أهمية الإفطار</p>
+                    </div>
+                </div>
+
+                <div id="info-anna" class="letter-info">
+                    <h4>📌 أنَّ - للتوكيد</h4>
+                    <p style="margin-bottom: 1rem;">تُستخدم للتوكيد مثل "إنَّ" لكنها تأتي في وسط الكلام</p>
+                    <div class="example-box">
+                        <p class="example-sentence">عَلِمْتُ أنَّ السِّهَرَ ضارٌّ</p>
+                        <p class="example-analysis">المعنى: تأكيد ضرر السَّهَر</p>
+                    </div>
+                </div>
+
+                <div id="info-kaanna" class="letter-info">
+                    <h4>📌 كأنَّ - للتشبيه</h4>
+                    <p style="margin-bottom: 1rem;">تُستخدم لتشبيه شيءٍ بشيءٍ آخر</p>
+                    <div class="example-box">
+                        <p class="example-sentence">كأنَّ الأرضَ أرجوحةٌ</p>
+                        <p class="example-analysis">المعنى: تشبيه الأرض بالأرجوحة (في حركتها)</p>
+                    </div>
+                    <div class="example-box">
+                        <p class="example-sentence">كأنَّ القمرَ قِنديلٌ</p>
+                        <p class="example-analysis">المعنى: تشبيه القمر بالقنديل (في إضاءته)</p>
+                    </div>
+                </div>
+
+                <div id="info-layta" class="letter-info">
+                    <h4>📌 ليتَ - للتمنِّي</h4>
+                    <p style="margin-bottom: 1rem;">تُستخدم للتمنِّي (طلب أمرٍ مُحَبَّبٍ قد يتحقَّق أو لا)</p>
+                    <div class="example-box">
+                        <p class="example-sentence">ليتَ الجميعَ حريصٌ على طاعةِ والدَيْهِ</p>
+                        <p class="example-analysis">المعنى: تمنِّي أن يكون الجميع حريصين</p>
+                    </div>
+                    <div class="example-box">
+                        <p class="example-sentence">ليتَنِي أزورُ القمرَ</p>
+                        <p class="example-analysis">المعنى: تمنِّي زيارة القمر</p>
+                    </div>
+                </div>
+
+                <div id="info-laalla" class="letter-info">
+                    <h4>📌 لعلَّ - للترجِّي</h4>
+                    <p style="margin-bottom: 1rem;">تُستخدم للترجِّي (توقُّع أمرٍ مرغوبٍ فيه)</p>
+                    <div class="example-box">
+                        <p class="example-sentence">لعلَّ الحرارةَ شديدةٌ</p>
+                        <p class="example-analysis">المعنى: ترجِّي أن يكون سبب ما حدث هو الحرارة</p>
+                    </div>
+                    <div class="example-box">
+                        <p class="example-sentence">لعلَّ الامتحانَ سهلٌ</p>
+                        <p class="example-analysis">المعنى: ترجِّي أن يكون الامتحان سهلًا</p>
+                    </div>
+                </div>
+
+                <div id="info-lakinna" class="letter-info">
+                    <h4>📌 لكنَّ - للاستدراك</h4>
+                    <p style="margin-bottom: 1rem;">تُستخدم للاستدراك (تصحيح فكرة أو مقابلتها بأخرى)</p>
+                    <div class="example-box">
+                        <p class="example-sentence">خارَتْ طاقتُكَ، ولكنَّ صِحَّتَكَ جيِّدةٌ</p>
+                        <p class="example-analysis">المعنى: استدراك بعد ذكر أمرٍ سلبي (الطاقة خارت) بأمرٍ إيجابي (الصحة جيدة)</p>
+                    </div>
+                    <div class="example-box">
+                        <p class="example-sentence">الوصولُ إلى القمَّةِ سهلٌ، ولكنَّ الأصعبَ البقاءُ</p>
+                        <p class="example-analysis">المعنى: استدراك لبيان الأمر الأصعب</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القاعدة -->
+        <section id="rule" class="section">
+            <div class="card">
+                <h2 class="card-title">القاعدة النحوية</h2>
+
+                <div class="rule-box">
+                    <h3>🌟 الخلاصة</h3>
+                    <p>
+                        <strong>(إنَّ - أنَّ - كأنَّ - ليتَ - لعلَّ - لكنَّ)</strong> هي حروفٌ ناسخةٌ تدخُلُ على الجملةِ الاسميَّةِ،
+                        <br><br>
+                        فـ<span style="text-decoration: underline;">تنصِبُ المبتدأ</span> ويُسمَّى <strong>اسمَها</strong>،
+                        <br>
+                        و<span style="text-decoration: underline;">ترفَعُ الخبرَ</span> ويُسمَّى <strong>خبرَها</strong>.
+                    </p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">📊 التحوُّل الإعرابي</h3>
+                <table class="grammar-table">
+                    <thead>
+                        <tr>
+                            <th>الحالة</th>
+                            <th>المبتدأ / اسم إنَّ</th>
+                            <th>الخبر / خبر إنَّ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>قبل دخول الحرف</strong></td>
+                            <td>مرفوع (الضمَّة)</td>
+                            <td>مرفوع (الضمَّة)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>بعد دخول الحرف</strong></td>
+                            <td style="color: var(--error);">منصوب (الفتحة)</td>
+                            <td style="color: var(--success);">يبقى مرفوعًا (الضمَّة)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">📝 مثال تطبيقي</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="example-box">
+                        <p style="text-align: center; color: #888;">قبل</p>
+                        <p class="example-sentence" style="text-align: center;">الصِّحَّةُ غاليةٌ</p>
+                        <p class="example-analysis">الصِّحَّةُ: مبتدأ مرفوع | غاليةٌ: خبر مرفوع</p>
+                    </div>
+                    <div class="example-box" style="border-color: var(--gold);">
+                        <p style="text-align: center; color: var(--gold);">بعد</p>
+                        <p class="example-sentence" style="text-align: center;">إنَّ الصِّحَّةَ غاليةٌ</p>
+                        <p class="example-analysis">إنَّ: حرف ناسخ | الصِّحَّةَ: اسم إنَّ منصوب | غاليةٌ: خبر إنَّ مرفوع</p>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary);">🔄 جدول التحويل</h3>
+                <table class="grammar-table">
+                    <thead>
+                        <tr>
+                            <th>المعنى</th>
+                            <th>الحرف الناسخ</th>
+                            <th>الجملة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>تأكيد فائدة الرياضة</td>
+                            <td>إنَّ</td>
+                            <td>إنَّ الرِّياضةَ مُفيدةٌ</td>
+                        </tr>
+                        <tr>
+                            <td>تأكيد ضرر السَّهَر</td>
+                            <td>إنَّ</td>
+                            <td>إنَّ السَّهَرَ ضارٌّ</td>
+                        </tr>
+                        <tr>
+                            <td>ترجِّي سهولة الامتحان</td>
+                            <td>لعلَّ</td>
+                            <td>لعلَّ الامتحانَ سهلٌ</td>
+                        </tr>
+                        <tr>
+                            <td>تمنِّي زيارة القمر</td>
+                            <td>ليتَ</td>
+                            <td>ليتَنِي أزورُ القمرَ</td>
+                        </tr>
+                        <tr>
+                            <td>تشبيه القمر بالقنديل</td>
+                            <td>كأنَّ</td>
+                            <td>كأنَّ القمرَ قِنديلٌ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- الإعراب -->
+        <section id="parsing" class="section">
+            <div class="card">
+                <h2 class="card-title">الإعراب التفصيلي</h2>
+
+                <div class="parsing-box">
+                    <p class="parsing-sentence">إنَّ الصِّحَّةَ غاليةٌ</p>
+                    <div class="word-analysis">
+                        <div class="word-item">
+                            <span class="word-label">إنَّ</span>
+                            <span class="word-parsing">حرفٌ ناسخٌ مبنيٌّ على الفتحِ، لا محلَّ له من الإعراب</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">الصِّحَّةَ</span>
+                            <span class="word-parsing">اسمُ إنَّ منصوبٌ، وعلامةُ نصبِهِ الفتحةُ الظاهرةُ على آخرِهِ</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">غاليةٌ</span>
+                            <span class="word-parsing">خبرُ إنَّ مرفوعٌ، وعلامةُ رفعِهِ الضَّمَّةُ الظاهرةُ على آخرِهِ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parsing-box" style="margin-top: 2rem;">
+                    <p class="parsing-sentence">كأنَّ الشَّمسَ رداءٌ ذهبيٌّ</p>
+                    <div class="word-analysis">
+                        <div class="word-item">
+                            <span class="word-label">كأنَّ</span>
+                            <span class="word-parsing">حرفٌ ناسخٌ للتشبيهِ، مبنيٌّ على الفتحِ</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">الشَّمسَ</span>
+                            <span class="word-parsing">اسمُ كأنَّ منصوبٌ، وعلامةُ نصبِهِ الفتحةُ الظاهرةُ</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">رداءٌ</span>
+                            <span class="word-parsing">خبرُ كأنَّ مرفوعٌ، وعلامةُ رفعِهِ الضَّمَّةُ الظاهرةُ</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">ذهبيٌّ</span>
+                            <span class="word-parsing">نعتٌ مرفوعٌ، وعلامةُ رفعِهِ الضَّمَّةُ الظاهرةُ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="parsing-box" style="margin-top: 2rem;">
+                    <p class="parsing-sentence">إنَّ العينَ ناطقةٌ</p>
+                    <div class="word-analysis">
+                        <div class="word-item">
+                            <span class="word-label">إنَّ</span>
+                            <span class="word-parsing">حرفٌ ناسخٌ مبنيٌّ على الفتحِ</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">العينَ</span>
+                            <span class="word-parsing">اسمُ إنَّ منصوبٌ، وعلامةُ نصبِهِ الفتحةُ الظاهرةُ</span>
+                        </div>
+                        <div class="word-item">
+                            <span class="word-label">ناطقةٌ</span>
+                            <span class="word-parsing">خبرُ إنَّ مرفوعٌ، وعلامةُ رفعِهِ الضَّمَّةُ الظاهرةُ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التمارين -->
+        <section id="exercises" class="section">
+            <div class="card">
+                <h2 class="card-title">تمارين تفاعلية</h2>
+
+                <!-- تمرين 1: اختر الحرف المناسب -->
+                <h3 style="color: var(--primary); margin: 1.5rem 0;">التمرين الأول: اختر الحرف الناسخ المناسب للمعنى</h3>
+
+                <div class="exercise" id="ex1">
+                    <p class="exercise-question">1️⃣ للدلالة على <strong>تأكيد</strong> أهمية العلم، نستخدم:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex1')">
+                            <span class="option-marker">أ</span>
+                            <span>كأنَّ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex1')" data-correct="true">
+                            <span class="option-marker">ب</span>
+                            <span>إنَّ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex1')">
+                            <span class="option-marker">ج</span>
+                            <span>ليتَ</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex1')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex1"></div>
+                </div>
+
+                <div class="exercise" id="ex2">
+                    <p class="exercise-question">2️⃣ للدلالة على <strong>التمنِّي</strong>، نستخدم:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex2')">
+                            <span class="option-marker">أ</span>
+                            <span>لعلَّ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex2')">
+                            <span class="option-marker">ب</span>
+                            <span>لكنَّ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex2')" data-correct="true">
+                            <span class="option-marker">ج</span>
+                            <span>ليتَ</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex2')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex2"></div>
+                </div>
+
+                <div class="exercise" id="ex3">
+                    <p class="exercise-question">3️⃣ للدلالة على <strong>التشبيه</strong>، نستخدم:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex3')" data-correct="true">
+                            <span class="option-marker">أ</span>
+                            <span>كأنَّ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex3')">
+                            <span class="option-marker">ب</span>
+                            <span>أنَّ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex3')">
+                            <span class="option-marker">ج</span>
+                            <span>لعلَّ</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex3')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex3"></div>
+                </div>
+
+                <!-- تمرين 2: الإعراب -->
+                <h3 style="color: var(--primary); margin: 2rem 0 1rem;">التمرين الثاني: حدِّد اسم الحرف الناسخ وخبره</h3>
+
+                <div class="exercise" id="ex4">
+                    <p class="exercise-question">4️⃣ في جملة: <strong>«إنَّ الرِّياضةَ مُفيدةٌ»</strong>، اسم إنَّ هو:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex4')" data-correct="true">
+                            <span class="option-marker">أ</span>
+                            <span>الرِّياضةَ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex4')">
+                            <span class="option-marker">ب</span>
+                            <span>مُفيدةٌ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex4')">
+                            <span class="option-marker">ج</span>
+                            <span>إنَّ</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex4')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex4"></div>
+                </div>
+
+                <div class="exercise" id="ex5">
+                    <p class="exercise-question">5️⃣ في جملة: <strong>«لعلَّ الامتحانَ سهلٌ»</strong>، خبر لعلَّ هو:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex5')">
+                            <span class="option-marker">أ</span>
+                            <span>الامتحانَ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex5')" data-correct="true">
+                            <span class="option-marker">ب</span>
+                            <span>سهلٌ</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex5')">
+                            <span class="option-marker">ج</span>
+                            <span>لعلَّ</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex5')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex5"></div>
+                </div>
+
+                <!-- تمرين 3: علامة الإعراب -->
+                <h3 style="color: var(--primary); margin: 2rem 0 1rem;">التمرين الثالث: علامات الإعراب</h3>
+
+                <div class="exercise" id="ex6">
+                    <p class="exercise-question">6️⃣ علامة نصب اسم إنَّ هي:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex6')">
+                            <span class="option-marker">أ</span>
+                            <span>الضَّمَّة</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex6')" data-correct="true">
+                            <span class="option-marker">ب</span>
+                            <span>الفتحة</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex6')">
+                            <span class="option-marker">ج</span>
+                            <span>الكسرة</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex6')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex6"></div>
+                </div>
+
+                <div class="exercise" id="ex7">
+                    <p class="exercise-question">7️⃣ علامة رفع خبر إنَّ هي:</p>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(this, 'ex7')" data-correct="true">
+                            <span class="option-marker">أ</span>
+                            <span>الضَّمَّة</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex7')">
+                            <span class="option-marker">ب</span>
+                            <span>الفتحة</span>
+                        </div>
+                        <div class="option" onclick="selectOption(this, 'ex7')">
+                            <span class="option-marker">ج</span>
+                            <span>السكون</span>
+                        </div>
+                    </div>
+                    <button class="check-btn" onclick="checkAnswer('ex7')">تحقَّق من إجابتي</button>
+                    <div class="feedback" id="feedback-ex7"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الاختبار -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2 class="card-title">🏆 الاختبار النهائي</h2>
+                <p style="color: #666; margin-bottom: 1rem;">اختبر فهمك لدرس إنَّ وأخواتها</p>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress" style="width: 0%;"></div>
+                </div>
+                <p id="quiz-counter" style="text-align: center; margin: 0.5rem 0; color: var(--primary);">السؤال 1 من 10</p>
+
+                <div id="quiz-container"></div>
+
+                <div id="quiz-result" style="display: none;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (sectionId === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        // Letter Info
+        function showLetterInfo(letterId) {
+            document.querySelectorAll('.letter-info').forEach(info => info.classList.remove('active'));
+            document.querySelectorAll('.letter-card').forEach(card => card.classList.remove('active'));
+
+            document.getElementById('info-' + letterId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Exercise Selection
+        function selectOption(element, exerciseId) {
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // Check Answer
+        function checkAnswer(exerciseId) {
+            const exercise = document.getElementById(exerciseId);
+            const selected = exercise.querySelector('.option.selected');
+            const feedback = document.getElementById('feedback-' + exerciseId);
+
+            if (!selected) {
+                feedback.textContent = '⚠️ الرجاء اختيار إجابة أولاً';
+                feedback.className = 'feedback wrong';
+                feedback.style.display = 'block';
+                return;
+            }
+
+            const options = exercise.querySelectorAll('.option');
+            options.forEach(opt => {
+                if (opt.dataset.correct === 'true') {
+                    opt.classList.add('correct');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (selected.dataset.correct === 'true') {
+                feedback.innerHTML = '✅ أحسنت! إجابة صحيحة';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.innerHTML = '❌ إجابة خاطئة. حاول مرة أخرى!';
+                feedback.className = 'feedback wrong';
+            }
+            feedback.style.display = 'block';
+        }
+
+        // Quiz System
+        const quizQuestions = [
+            {
+                question: 'ما عمل الحروف الناسخة (إنَّ وأخواتها)؟',
+                options: ['ترفع المبتدأ وتنصب الخبر', 'تنصب المبتدأ وترفع الخبر', 'ترفع المبتدأ والخبر معًا'],
+                correct: 1
+            },
+            {
+                question: 'أي الحروف التالية يُستخدم للتشبيه؟',
+                options: ['إنَّ', 'كأنَّ', 'لعلَّ'],
+                correct: 1
+            },
+            {
+                question: 'أي الحروف التالية يُستخدم للتمنِّي؟',
+                options: ['ليتَ', 'لكنَّ', 'أنَّ'],
+                correct: 0
+            },
+            {
+                question: 'في جملة «إنَّ العلمَ نورٌ»، ما إعراب كلمة «العلمَ»؟',
+                options: ['مبتدأ مرفوع', 'اسم إنَّ منصوب', 'خبر إنَّ مرفوع'],
+                correct: 1
+            },
+            {
+                question: 'ما الحرف الناسخ المناسب للاستدراك؟',
+                options: ['إنَّ', 'لعلَّ', 'لكنَّ'],
+                correct: 2
+            },
+            {
+                question: 'في جملة «كأنَّ القمرَ مصباحٌ»، ما خبر كأنَّ؟',
+                options: ['القمرَ', 'مصباحٌ', 'كأنَّ'],
+                correct: 1
+            },
+            {
+                question: 'أي الحروف التالية يُستخدم للترجِّي؟',
+                options: ['ليتَ', 'لعلَّ', 'كأنَّ'],
+                correct: 1
+            },
+            {
+                question: 'علامة نصب اسم إنَّ هي:',
+                options: ['الضَّمَّة', 'الفتحة', 'الكسرة'],
+                correct: 1
+            },
+            {
+                question: 'ما نوع الجملة التي تدخل عليها الحروف الناسخة؟',
+                options: ['الجملة الفعلية', 'الجملة الاسمية', 'شبه الجملة'],
+                correct: 1
+            },
+            {
+                question: 'في جملة «لعلَّ الفرجَ قريبٌ»، ما إعراب «قريبٌ»؟',
+                options: ['اسم لعلَّ منصوب', 'خبر لعلَّ مرفوع', 'نعت مرفوع'],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let quizAnswered = false;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-result').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                showResult();
+                return;
+            }
+
+            quizAnswered = false;
+            const q = quizQuestions[currentQuestion];
+            const progress = ((currentQuestion) / quizQuestions.length) * 100;
+
+            document.getElementById('quiz-progress').style.width = progress + '%';
+            document.getElementById('quiz-counter').textContent = `السؤال ${currentQuestion + 1} من ${quizQuestions.length}`;
+
+            let html = `
+                <div class="exercise">
+                    <p class="exercise-question" style="font-size: 1.2rem;">${currentQuestion + 1}. ${q.question}</p>
+                    <div class="options">
+            `;
+
+            q.options.forEach((opt, index) => {
+                html += `
+                    <div class="option" onclick="selectQuizOption(this, ${index})" data-index="${index}">
+                        <span class="option-marker">${['أ', 'ب', 'ج'][index]}</span>
+                        <span>${opt}</span>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <button class="check-btn" onclick="checkQuizAnswer()" style="width: 100%;">التالي ➜</button>
+                    <div class="feedback" id="quiz-feedback"></div>
+                </div>
+            `;
+
+            document.getElementById('quiz-container').innerHTML = html;
+        }
+
+        function selectQuizOption(element, index) {
+            if (quizAnswered) return;
+
+            document.querySelectorAll('#quiz-container .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        function checkQuizAnswer() {
+            const selected = document.querySelector('#quiz-container .option.selected');
+
+            if (!selected && !quizAnswered) {
+                document.getElementById('quiz-feedback').textContent = '⚠️ الرجاء اختيار إجابة';
+                document.getElementById('quiz-feedback').className = 'feedback wrong';
+                document.getElementById('quiz-feedback').style.display = 'block';
+                return;
+            }
+
+            if (!quizAnswered) {
+                quizAnswered = true;
+                const selectedIndex = parseInt(selected.dataset.index);
+                const correct = quizQuestions[currentQuestion].correct;
+
+                document.querySelectorAll('#quiz-container .option').forEach((opt, idx) => {
+                    if (idx === correct) {
+                        opt.classList.add('correct');
+                    } else if (opt.classList.contains('selected')) {
+                        opt.classList.add('wrong');
+                    }
+                });
+
+                if (selectedIndex === correct) {
+                    score++;
+                    document.getElementById('quiz-feedback').innerHTML = '✅ إجابة صحيحة!';
+                    document.getElementById('quiz-feedback').className = 'feedback correct';
+                } else {
+                    document.getElementById('quiz-feedback').innerHTML = '❌ إجابة خاطئة';
+                    document.getElementById('quiz-feedback').className = 'feedback wrong';
+                }
+                document.getElementById('quiz-feedback').style.display = 'block';
+            } else {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-progress').style.width = '100%';
+            document.getElementById('quiz-counter').textContent = 'انتهى الاختبار';
+            document.getElementById('quiz-container').innerHTML = '';
+
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            let message = '';
+            let emoji = '';
+
+            if (percentage >= 90) {
+                message = 'ممتاز! أداء رائع جدًا';
+                emoji = '🌟';
+            } else if (percentage >= 70) {
+                message = 'جيد جدًا! استمر في التقدم';
+                emoji = '👏';
+            } else if (percentage >= 50) {
+                message = 'جيد! تحتاج إلى مزيد من المراجعة';
+                emoji = '💪';
+            } else {
+                message = 'تحتاج إلى مراجعة الدرس مرة أخرى';
+                emoji = '📚';
+            }
+
+            document.getElementById('quiz-result').innerHTML = `
+                <div class="score-display">
+                    <div style="font-size: 3rem;">${emoji}</div>
+                    <div class="score-number">${score}/${quizQuestions.length}</div>
+                    <div class="score-text">${message}</div>
+                    <div style="margin-top: 1rem; font-size: 1.5rem;">${percentage}%</div>
+                </div>
+                <button class="check-btn" onclick="startQuiz()" style="width: 100%; margin-top: 1rem;">
+                    🔄 إعادة الاختبار
+                </button>
+            `;
+            document.getElementById('quiz-result').style.display = 'block';
+        }
+
+        // Initialize first letter info
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-show first letter info after a delay
+            setTimeout(() => {
+                if (document.getElementById('letters').classList.contains('active')) {
+                    document.querySelector('.letter-card').click();
+                }
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>
